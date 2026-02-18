@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Career Advancement</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <form method="POST" action="/evaluate" class="glass-form">
+            <h2>Faculty Evaluation</h2>
+            <p class="subtitle">Enter credentials for AI-based CAS check</p>
+            
+            <div class="input-group">
+                <input type="text" name="name" placeholder="Full Name" required>
+            </div>
+
+            <!-- Department -->
+            <div class="input-group">
+                <select name="department" required>
+                    <option value="" disabled selected>Select Department</option>
+                    <option value="Computer Science">Computer Science & Engineering</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics">Electronics & Communication</option>
+                    <option value="Mechanical">Mechanical Engineering</option>
+                    <option value="Civil">Civil Engineering</option>
+                    <option value="Basic Sciences">Basic Sciences & Humanities</option>
+                </select>
+            </div>
+
+            <!-- PhD Status (ONLY qualification now) -->
+            <div class="input-group">
+                <select name="phd" required>
+                    <option value="" disabled selected>PhD Status</option>
+                    <option value="Yes">PhD Completed</option>
+                    <option value="No">Not Completed</option>
+                </select>
+            </div>
+
+            <div class="input-row">
+                <input type="number" name="experience" placeholder="Experience (Years)" min="0" required>
+                <input type="number" name="publications" placeholder="Publications" min="0" required>
+            </div>
+
+            <div class="input-row">
+                <input type="number" name="patents_filed" placeholder="Patents Filed" min="0" required>
+                <input type="number" name="patents_granted" placeholder="Patents Granted" min="0" required>
+            </div>
+
+            <div class="input-group">
+                <input type="number" name="fdp" placeholder="FDPs Attended" min="0" required>
+            </div>
+
+            <button type="submit" id="submitBtn">Analyze with ML Model</button>
+        </form>
+    </div>
+</body>
+</html>
